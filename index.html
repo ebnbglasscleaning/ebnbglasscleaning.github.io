@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EBNB Glass Cleaning Company</title>
+  <style>
+    :root {
+      --bg: #02241a;
+      --bg-soft: #063526;
+      --accent: #d4af37;
+      --text-main: #f5f5f5;
+      --text-muted: #b7c4be;
+      --card: rgba(6, 53, 38, 0.88);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --radius-xl: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", Arial, sans-serif;
+      background: radial-gradient(circle at top, #0e5b43 0, var(--bg) 55%, #01130e 100%);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 32px 6vw 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand img {
+      width: 72px;
+      height: auto;
+      border-radius: 18px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-text h1 {
+      font-size: clamp(1.4rem, 3vw, 1.8rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #e3e3e3;
+    }
+
+    .brand-text span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 4px;
+      background: rgba(3, 34, 24, 0.9);
+      border: 1px solid var(--border-subtle);
+      gap: 4px;
+    }
+
+    .lang-btn {
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.1s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #101010;
+      transform: translateY(-1px);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+      padding: 12px 6vw 40px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 32px;
+      max-width: 1120px;
+      width: 100%;
+      align-items: center;
+    }
+
+    .hero {
+      padding: 32px 30px;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(145deg, rgba(9, 68, 50, 0.92), rgba(1, 25, 18, 0.96));
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 4vw, 2.7rem);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 34rem;
+      margin-bottom: 24px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: transform 0.1s ease, box-shadow 0.18s ease, background 0.18s ease, color 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 22px 42px rgba(0, 0, 0, 0.7);
+    }
+
+    .btn-ghost {
+      background: rgba(2, 33, 23, 0.8);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(9, 68, 50, 0.85);
+    }
+
+    .cta-caption {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.22), transparent);
+      margin: 22px 0 18px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 6px;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .aside {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      padding: 24px 22px;
+      border-radius: var(--radius-xl);
+      background: var(--card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .service-list {
+      list-style: none;
+      margin-top: 8px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--text-main);
+    }
+
+    .service-list li::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 8px;
+      background: linear-gradient(135deg, var(--accent), #f2e3a7);
+    }
+
+    .contact-line {
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .contact-line a {
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .contact-line a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      padding: 18px 6vw 28px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(1, 17, 12, 0.92);
+    }
+
+    footer span {
+      opacity: 0.9;
+    }
+
+    @media (max-width: 880px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      main {
+        padding-top: 8px;
+      }
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero {
+        padding: 24px 20px;
+      }
+    }
+
+    /* Language visibility */
+    .lang {
+      display: none;
+    }
+
+    .lang.lang-es[data-active="true"],
+    .lang.lang-en[data-active="true"] {
+      display: inline;
+    }
+
+    .block .lang {
+      display: none;
+    }
+
+    .block .lang[data-active="true"] {
+      display: block;
+    }
+  </style>
+</head>
+<body data-lang="es">
+  <div class="page">
+    <header>
+      <div class="brand">
+        <img src="Logo_de_EBNB_en_Fondo_Verde.png" alt="EBNB Logo" />
+        <div class="brand-text">
+          <h1>EBNB</h1>
+          <span>
+            <span class="lang lang-es" data-active="true">Glass Cleaning Company</span>
+            <span class="lang lang-en">Glass Cleaning Company</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="lang-toggle" aria-label="Cambiar idioma / Change language">
+        <button class="lang-btn active" data-lang-btn="es">ES</button>
+        <button class="lang-btn" data-lang-btn="en">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="layout">
+        <section class="hero">
+          <div class="hero-eyebrow">
+            <span class="lang lang-es" data-active="true">Limpieza profesional de vidrios</span>
+            <span class="lang lang-en">Professional glass cleaning</span>
+          </div>
+          <h2 class="hero-title">
+            <span class="lang lang-es" data-active="true">Vidrios impecables, imagen impecable.</span>
+            <span class="lang lang-en">Flawless glass. Flawless image.</span>
+          </h2>
+          <p class="hero-subtitle">
+            <span class="lang lang-es" data-active="true">
+              EBNB ofrece limpieza de vidrios residencial y comercial con productos ecológicos y un enfoque
+              detallista que realza la imagen de tu propiedad.
+            </span>
+            <span class="lang lang-en">
+              EBNB provides residential and commercial glass cleaning using eco‑friendly products and a meticulous
+              approach that elevates your property's appearance.
+            </span>
+          </p>
+
+          <div class="pill-row">
+            <span class="pill">
+              <span class="lang lang-es" data-active="true">Productos eco‑friendly</span>
+              <span class="lang lang-en">Eco‑friendly products</span>
+            </span>
+            <span class="pill">
+              <span class="lang lang-es" data-active="true">Servicio residencial y comercial</span>
+              <span class="lang lang-en">Residential & commercial service</span>
+            </span>
+            <span class="pill">
+              <span class="lang lang-es" data-active="true">Calidad premium</span>
+              <span class="lang lang-en">Premium quality</span>
+            </span>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn-primary" href="https://wa.me/14155596589?text=Hola%20me%20gustar%C3%ADa%20una%20cotizaci%C3%B3n%20de%20limpieza%20de%20vidrios" target="_blank" rel="noopener">
+              <span class="lang lang-es" data-active="true">WhatsApp Cotización</span>
+              <span class="lang lang-en">WhatsApp Quote</span>
+            </a>
+            <a class="btn-ghost" href="tel:+14155596589">
+              <span>&#9743;</span>
+              <span>+1 (415) 559‑6589</span>
+            </a>
+          </div>
+
+          <div class="cta-caption">
+            <span class="lang lang-es" data-active="true">Llámanos o envía un mensaje para agendar tu servicio.</span>
+            <span class="lang lang-en">Call or message us to schedule your service.</span>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="meta-row">
+            <div class="meta-item">
+              <span class="dot"></span>
+              <span class="lang lang-es" data-active="true">Atención puntual y confiable</span>
+              <span class="lang lang-en">Punctual & reliable</span>
+            </div>
+            <div class="meta-item">
+              <span class="dot"></span>
+              <span class="lang lang-es" data-active="true">Enfocados en la seguridad</span>
+              <span class="lang lang-en">Focused on safety</span>
+            </div>
+          </div>
+        </section>
+
+        <aside class="aside">
+          <div class="card block">
+            <h3>
+              <span class="lang lang-es" data-active="true">Servicios</span>
+              <span class="lang lang-en">Services</span>
+            </h3>
+            <p>
+              <span class="lang lang-es" data-active="true">
+                Diseñados para mantener tus ventanas y cristales claros, brillantes y sin marcas.
+              </span>
+              <span class="lang lang-en">
+                Designed to keep your windows and glass surfaces clear, bright, and streak‑free.
+              </span>
+            </p>
+            <ul class="service-list">
+              <li>
+                <span class="lang lang-es" data-active="true">Limpieza de vidrios residencial</span>
+                <span class="lang lang-en">Residential window cleaning</span>
+              </li>
+              <li>
+                <span class="lang lang-es" data-active="true">Limpieza de vidrios comercial</span>
+                <span class="lang lang-en">Commercial glass cleaning</span>
+              </li>
+              <li>
+                <span class="lang lang-es" data-active="true">Fachadas y vitrinas</span>
+                <span class="lang lang-en">Storefronts & facades</span>
+              </li>
+              <li>
+                <span class="lang lang-es" data-active="true">Vidrios en altura y de difícil acceso</span>
+                <span class="lang lang-en">High‑reach & difficult access glass</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card block">
+            <h3>
+              <span class="lang lang-es" data-active="true">Contacto</span>
+              <span class="lang lang-en">Contact</span>
+            </h3>
+            <div class="contact-line">
+              <span><strong>Ubicación:</strong> Richmond, California</span>
+              <span>
+                <strong>
+                  <span class="lang lang-es" data-active="true">Teléfono:</span>
+                  <span class="lang lang-en">Phone:</span>
+                </strong>
+                <a href="tel:+14155596589">+1 (415) 559‑6589</a>
+              </span>
+              <span>
+                <strong>WhatsApp:</strong>
+                <a href="https://wa.me/14155596589" target="_blank" rel="noopener">Abrir chat</a>
+              </span>
+              <span>
+                <strong>Email:</strong>
+                <a href="mailto:ebnb.glasscleaning@outlook.com">ebnb.glasscleaning@outlook.com</a>
+              </span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer>
+      <span>© 2025 EBNB Glass Cleaning Company.</span>
+      <span>
+        <span class="lang lang-es" data-active="true">Operando con productos ecológicos y enfoque en la seguridad.</span>
+        <span class="lang lang-en">Operating with eco‑friendly products and a focus on safety.</span>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    const langButtons = document.querySelectorAll('[data-lang-btn]');
+    const langNodes = document.querySelectorAll('.lang');
+    const body = document.body;
+
+    function setLanguage(lang) {
+      body.setAttribute('data-lang', lang);
+
+      langButtons.forEach((btn) => {
+        btn.classList.toggle('active', btn.getAttribute('data-lang-btn') === lang);
+      });
+
+      langNodes.forEach((node) => {
+        const nodeLang = node.classList.contains('lang-es') ? 'es' : 'en';
+        node.setAttribute('data-active', nodeLang === lang);
+      });
+    }
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-lang-btn');
+        setLanguage(lang);
+      });
+    });
+
+    // Initialize
+    setLanguage('es');
+  </script>
+</body>
+</html>
